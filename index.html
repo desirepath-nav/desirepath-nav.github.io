@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DesirePath: Humanoid Navigation from Human Videos and Street View">
+  <title>DesirePath</title>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.4/css/academicons.min.css">
+  <style>
+    body { font-family: 'Noto Sans', sans-serif; background: #fff; }
+    .publication-title, .publication-authors, .title.is-3, .title.is-4, .stat-number { font-family: 'Google Sans', sans-serif; }
+    .publication-venue { color: #555; font-weight: 600; margin-top: .5rem; }
+    .author-block { display: inline-block; margin: 0 .2rem; }
+    .publication-authors a { color: hsl(204, 86%, 53%) !important; }
+    .link-block a { margin: 5px 0; }
+    .content p { text-align: justify; }
+    .teaser .hero-body { padding-top: 0; padding-bottom: 2rem; }
+    .figure-caption { font-size: .95rem; color: #555; margin-top: .6rem; text-align: center !important; }
+    /* long multi-line captions: justified, last line starts at the left (a centered last line looks broken) */
+    .figure-caption.is-justified { text-align: justify !important; text-align-last: left; }
+    pre { background: #f5f5f5; border-radius: 6px; font-size: .85rem; overflow-x: auto; }
+    .copy-btn { float: right; }
+    footer.footer { padding: 2rem 1.5rem 3rem; }
+    img.figure { width: 100%; border-radius: 6px; display: block; }
+    /* headline numbers (as on the poster) */
+    .stat { border-top: 4px solid #2c5cac; padding-top: .6rem; height: 100%; }
+    .stat-number { color: #2c5cac; font-size: 2.4rem; font-weight: 700; line-height: 1.1; }
+    .stat-label { font-weight: 600; margin-top: .2rem; line-height: 1.3; }
+    .stat-note { color: #666; font-size: .85rem; margin-top: .3rem; line-height: 1.35; }
+    /* method colours from the paper's figures */
+    .dp { color: #2c5cac; font-weight: 700; }
+    .lotis { color: #2c8c4c; font-weight: 700; }
+    .pl { color: #ec742c; font-weight: 700; }
+    .other { color: #444; font-weight: 700; }
+    .metric-list p { margin-bottom: .35rem !important; text-align: left !important; }
+    .metric-head { color: #777; font-size: .85rem; margin-bottom: .5rem !important; }
+    .small-note { font-size: .88rem; color: #555; }
+    .fig-label { font-family: 'Google Sans', sans-serif; font-weight: 700; margin-bottom: .3rem; }
+    .legend-line { display: inline-block; width: 1.4em; height: 3px; vertical-align: middle; margin-right: .3em; border-radius: 2px; }
+    .takeaways li { margin-bottom: .4rem; }
+  </style>
+</head>
+<body>
+
+<!-- ===== TITLE / AUTHORS / VENUE / BUTTONS ===== -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop has-text-centered">
+      <h1 class="title is-1 publication-title">DesirePath</h1>
+      <h2 class="title is-3 publication-title" style="font-weight:400">Humanoid Navigation from Human Videos and Street View</h2>
+      <div class="is-size-5 publication-authors">
+        <span class="author-block"><a href="https://openreview.net/profile?id=~Xu_Zhang78">Xu Zhang</a><sup>1</sup>,</span>
+        <span class="author-block"><a href="https://openreview.net/profile?id=~Sungsu_Kim2">Sungsu Kim</a><sup>2</sup>,</span>
+        <span class="author-block"><a href="https://openreview.net/profile?id=~Minghao_Wang18">Minghao Wang</a><sup>1</sup>,</span>
+        <span class="author-block"><a href="https://openreview.net/profile?id=~Rooholla_Khorrambakht1">Rooholla Khorrambakht</a><sup>1</sup>,</span>
+        <span class="author-block"><a href="https://openreview.net/profile?id=~Jing_Zhang37">Jing Zhang</a><sup>1</sup>,</span>
+        <span class="author-block"><a href="https://openreview.net/profile?id=~Ludovic_Righetti1">Ludovic Righetti</a><sup>1</sup>,</span>
+        <span class="author-block"><a href="https://openreview.net/profile?id=~Chen_Feng1">Chen Feng</a><sup>1</sup></span>
+      </div>
+      <div class="is-size-5 publication-authors" style="margin-top:.4rem">
+        <span class="author-block"><sup>1</sup>New York University</span>
+        <span class="author-block"><sup>2</sup>New York University, Abu Dhabi</span>
+      </div>
+      <div class="publication-links" style="margin-top:1rem">
+        <!-- Paper and GitHub: placeholders with no link yet (add href when ready) -->
+        <span class="link-block"><a class="button is-rounded is-dark">
+          <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span></a></span>
+        <span class="link-block"><a class="button is-rounded is-dark">
+          <span class="icon"><i class="fab fa-github"></i></span><span>GitHub</span></a></span>
+        <span class="link-block"><a href="#teaser" class="button is-rounded is-dark">
+          <span class="icon"><i class="fab fa-youtube"></i></span><span>Video</span></a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MAIN VIDEO (before the abstract) ===== -->
+<section class="hero teaser" id="teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <video autoplay muted loop playsinline controls preload="metadata" width="100%"
+             poster="static/images/teaser_poster.jpg" style="border-radius:8px">
+        <source src="static/videos/teaser.mp4" type="video/mp4">
+      </video>
+      <h2 class="subtitle has-text-centered" style="margin-top:1rem">Show a humanoid one photo of where to go. It gets there with a map built from a few handheld videos, or from Google Street View alone, and takes shortcuts no recording ever walked.</h2>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HEADLINE NUMBERS ===== -->
+<section class="section" style="padding-top:0">
+  <div class="container is-max-desktop">
+    <div class="columns">
+      <div class="column"><div class="stat">
+        <div class="stat-number">24/25</div>
+        <div class="stat-label">indoor goals reached</div>
+        <div class="stat-note">LoTIS 15/25 · PixelLoop 12/25 (lobby, library, and the lobby again on a Fauna Sprout)</div>
+      </div></div>
+      <div class="column"><div class="stat">
+        <div class="stat-number">8/10</div>
+        <div class="stat-label">street goals on a map built only from Street View</div>
+        <div class="stat-note">PixelLoop 2/10 · LoTIS 0/10 · a first, to our knowledge</div>
+      </div></div>
+      <div class="column"><div class="stat">
+        <div class="stat-number">10/10</div>
+        <div class="stat-label">library runs take a shortcut no recording walked</div>
+        <div class="stat-note">9 of the 10 succeed · LoTIS never plans the shortcut</div>
+      </div></div>
+      <div class="column"><div class="stat">
+        <div class="stat-number">3–17 min</div>
+        <div class="stat-label">of automatic map building on one RTX 3090</div>
+        <div class="stat-note">No robot mapping run, SfM, odometry or training in the scene</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABSTRACT (verbatim from the paper) + PIPELINE FIGURE ===== -->
+<section class="section" style="padding-top:0">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>A person can reach an unfamiliar place from a photo of it and a few street-level images. They connect views that were never taken in sequence, take routes nobody showed them, and recognize streets that have changed since the pictures were taken. We ask whether a humanoid robot can do the same with a single camera. Existing topological navigation can build its map from human recordings, but the robot repeats the recorded routes and expects the scene to match the recording.</p>
+          <p>We present DesirePath, a vision-only humanoid navigation system that reaches a goal photo using a map built from a few short human videos or from Google Street View images. A monocular geometry foundation model links images across independent recordings and verifies each link, so the planner can take shortcuts that no recording covers. The same model’s features let the local planner follow subgoals when the current view differs from the map, for example in different weather or camera height. The system uses no SfM, no odometry and no training on the test environments. Deploying DesirePath takes a few short handheld videos, or none where Street View covers the area, and about 15 minutes of automatic map building on one RTX 3090 GPU, with no mapping run with the robot, no SfM and no environment-specific training. We deploy DesirePath on a Unitree G1 and a Fauna Sprout humanoid in 100 real-world runs across 4 scenes ranging from campus buildings to city streets, comparing against SOTA topological navigation framework LoTIS and PixelLoop on the same maps. DesirePath reaches 24 of 25 goals against 15 and 12 in indoor scenes, and arrives via verified shortcuts where the baselines detour or fail to stop. To our knowledge, DesirePath is the first robotic navigation system to navigate with a map built only from Street View images. We also analyze the remaining failures, chiefly look-alike places that cause false links and wrong goal matches.</p>
+        </div>
+      </div>
+    </div>
+    <div id="pipeline" style="margin-top:1.5rem">
+      <a href="static/images/pipeline.png" target="_blank" title="Open full size">
+        <img class="figure" src="static/images/pipeline.png" alt="DesirePath system overview: global planner, local planner and robot control">
+      </a>
+      <p class="figure-caption is-justified"><b>(a) Global planner.</b> Loop closure links the recordings, joint DA3 geometry adds free-space shortcuts, and a route is planned on the graph. <b>(b) Local planner.</b> A learned head on frozen DA3 features predicts the next subgoal, a local path and when to stop. <b>(c) Robot control.</b> A controller turns the path into velocity commands for the walking policy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== THE GAP (one box per assumption named in the paper) ===== -->
+<section class="section" style="padding-top:0">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">The Gap</h2>
+    <div class="content"><p>Topological navigation maps a place as a graph of images: no metric reconstruction, no training in the scene, and the images need not come from the robot. Two assumptions remain.</p></div>
+    <div class="columns">
+      <div class="column"><div class="box" style="height:100%">
+        <p class="title is-5">1. Repeat only</p><p>The robot follows recorded routes. People’s clips are partial walks, so the route to a new goal is long or missing.</p></div></div>
+      <div class="column"><div class="box" style="height:100%">
+        <p class="title is-5">2. Unchanged scene</p><p>The place must look as it did when recorded: no new obstacles, weather or camera.</p></div></div>
+    </div>
+    <div class="content"><p><b>DesirePath relaxes both</b> with one monocular geometry model, Depth Anything 3 (DA3). It deploys from a few handheld videos or Street View and one photo per goal, where other humanoid systems train in or scan each scene first, or need a route or coordinates for every goal.</p></div>
+  </div>
+</section>
+
+<!-- ===== METHOD ===== -->
+<section class="section" id="method" style="padding-top:0">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Method</h2>
+    <div class="content">
+      <p><b>Global planner.</b> One graph of the frames of every recording; DA3 estimates the length of each edge. Two kinds of edges let a route leave the recorded paths.</p>
+      <ul>
+        <li><b>Loop-closure links</b> switch between recordings. BoQ retrieves candidates; a link must be covisible both ways (UFM), lie within 2 m and 90° by DA3, and agree with its neighbouring frames.</li>
+        <li><b>Open spaces</b> cross ground no recording walked. DA3 jointly reconstructs windows of nearby frames; two frames are <b>straight-reachable</b> if a window sees free ground between them and none sees it blocked.</li>
+      </ul>
+      <p><b>Local planner.</b></p>
+      <ul>
+        <li>A 9.6 M-parameter transformer head on <b>frozen DA3 features</b> reads the robot view and the next 8 route images.</li>
+        <li>For each image it predicts <b>passed or not</b> and <b>how far</b>, plus a 3 m path: it localizes on the route with no start hint, steers, and stops once the goal image is predicted within 0.2 m.</li>
+        <li>Trained only in 702 HM3D scenes, with the gaps met on the robot: another camera, off-route or backward starts, obstacles the references never show.</li>
+      </ul>
+      <p><b>Maps from Street View.</b> All panoramas inside four corners form the map: each street is two videos, one per direction; each junction, a turn through eight views.</p>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <a href="static/images/streetview_route.jpg" target="_blank" title="Open full size">
+          <img class="figure" src="static/images/streetview_route.jpg" alt="Street View panoramas along a 94 m route, captured in 2021 and 2024" loading="lazy">
+        </a>
+        <p class="figure-caption is-justified">A route near 5 MetroTech, Brooklyn: 10 panoramas over 94 m (dots; filled: the four shown), captured June 2021 and July 2024, about 30 times sparser than video frames.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESULTS (padding-top:0 because the section above already has bottom padding) ===== -->
+<section class="section" style="padding-top:0">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Results</h2>
+
+    <!-- Simulation -->
+    <h3 class="title is-4">Simulation</h3>
+    <div class="content"><p>Wanderland Gaussian-splat scenes in Isaac Sim, Unitree G1. 36 episodes in 4 scenes; start and goal on two different videos, at least 15 m apart.</p></div>
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <a href="static/images/sim_trajectories.png" target="_blank" title="Open full size">
+          <img class="figure" src="static/images/sim_trajectories.png" alt="Paths of DesirePath, LoTIS and PixelLoop in three simulation episodes" loading="lazy">
+        </a>
+        <p class="figure-caption is-justified">Three of the 36 plain episodes: each method’s path and its length (shortest: 19, 23, 29 m). LoTIS follows the route DesirePath planned; PixelLoop builds its own map.</p>
+      </div>
+    </div>
+    <img class="figure" src="static/images/sim_views.jpg" alt="The robot camera in the plain scene, in fog, and with a box and a pedestrian" loading="lazy" style="margin-top:1rem">
+    <p class="figure-caption is-justified">The robot’s camera. Combined adds fog, two boxes on the shortest path and walking people at once; the recordings always come from the plain scene.</p>
+
+    <div class="columns" style="margin-top:1rem">
+      <div class="column"><div class="box metric-list" style="height:100%">
+        <p class="title is-5">Plain scenes</p>
+        <p class="metric-head">SR · SPL · Coll. (%) · mean path</p>
+        <p><span class="dp">DesirePath</span> 77.8 · 63.5 · 0.0 · 38.9 m</p>
+        <p><span class="lotis">LoTIS†</span> 77.8 · 51.3 · 5.6 · 139.5 m</p>
+        <p><span class="pl">PixelLoop†‡</span> 38.9 · 20.6 · 0.0 · 265.7 m</p>
+        <p><span class="other">YOPO-Nav</span> 50.0 · 31.9 · 0.0 · 58.9 m</p>
+        <p><span class="other">Astra (no map)</span> 63.9 · 45.1 · 2.8 · 48.8 m</p>
+      </div></div>
+      <div class="column"><div class="box metric-list" style="height:100%">
+        <p class="title is-5">Combined: fog, boxes and walking people</p>
+        <p class="metric-head">SR · SPL · Coll. (%) · mean path</p>
+        <p><span class="dp">DesirePath</span> 58.3 · 45.7 · 5.6 · 45.3 m</p>
+        <p><span class="lotis">LoTIS†</span> 55.6 · 26.7 · 22.2 · 192.1 m</p>
+        <p><span class="pl">PixelLoop†‡</span> 30.6 · 15.2 · 2.8 · 287.0 m</p>
+        <p><span class="other">YOPO-Nav</span> 22.2 · 12.7 · 0.0 · 53.3 m</p>
+        <p><span class="other">Astra (no map)</span> 50.0 · 30.9 · 11.1 · 61.0 m</p>
+      </div></div>
+    </div>
+    <p class="small-note">SR, SPL, Coll.: % of 36 episodes; mean path in metres. SR: stops by itself within 1 m of the goal. † no stop rule: the evaluation ends the run within 0.5 m. ‡ localizes with true poses. Astra sees only the goal photo and the current view.</p>
+    <div class="content" style="margin-top:1rem"><p><b>Which planner uses the shortcuts?</b> With open spaces in the graph (36 plain episodes), DesirePath’s mean path drops from 43.2 to 38.9 m (SPL 55.0 to 63.5); LoTIS on the same graphs stays near 139 m (SPL 46.8 to 51.3).</p></div>
+
+    <!-- Real world -->
+    <h3 class="title is-4" style="margin-top:2.5rem">Real world · 100 runs · 2 humanoids · 4 scenes</h3>
+    <div class="columns">
+      <div class="column"><p><b>Robots.</b> Unitree G1 (SONIC whole-body controller) and Fauna Sprout: the same models, no retraining.</p></div>
+      <div class="column"><p><b>Sensing.</b> One RGB camera. The G1’s LiDAR only stops it within 0.25 m of an obstacle.</p></div>
+      <div class="column"><p><b>Protocol.</b> 10 trials per method and scene, 5 of them with an obstacle placed on the route.</p></div>
+      <div class="column"><p><b>Success.</b> The robot declares arrival within 1 m of where the goal photo was taken.</p></div>
+    </div>
+    <a href="static/images/scenes.jpg" target="_blank" title="Open full size">
+      <img class="figure" src="static/images/scenes.jpg" alt="The four real-world scenes: lobby, library, street and park" loading="lazy">
+    </a>
+    <p class="figure-caption is-justified">Each scene: two views, the goal photo, and a plan from above with the recordings (coloured bands), a DesirePath route (blue) and the goal (star).</p>
+
+    <!-- Indoor -->
+    <h3 class="title is-4" style="margin-top:2.5rem">Indoor · shortcuts across recordings</h3>
+    <div class="content"><p><b>Lobby:</b> start and goal videos never meet; the robot walks against the recorded direction. <b>Library:</b> a U-shaped detour hides a 6 m shortcut.</p></div>
+    <div class="columns">
+      <div class="column"><div class="box metric-list" style="height:100%">
+        <p class="title is-5">Lobby</p>
+        <p class="metric-head">Success · SPL · Coll. · Int.</p>
+        <p><span class="dp">DesirePath</span> 10/10 · 0.63 · 6 · 1</p>
+        <p><span class="lotis">LoTIS*</span> 9/10 · 0.68 · 21 · 10</p>
+        <p><span class="pl">PixelLoop</span> 2/10 · 0.15 · 30 · 16</p>
+      </div></div>
+      <div class="column"><div class="box metric-list" style="height:100%">
+        <p class="title is-5">Library</p>
+        <p class="metric-head">Success · SPL · Coll. · Int.</p>
+        <p><span class="dp">DesirePath</span> 9/10 · 0.81 · 5 · 0</p>
+        <p><span class="lotis">LoTIS*</span> 3/10 · 0.22 · 28 · 19</p>
+        <p><span class="pl">PixelLoop</span> 8/10 · 0.71 · 11 · 6</p>
+      </div></div>
+      <div class="column"><div class="box metric-list" style="height:100%">
+        <p class="title is-5">Lobby, 5 trials each</p>
+        <p class="metric-head">Success: no obs. · obs. · Sprout</p>
+        <p><span class="dp">DesirePath</span> 5/5 · 5/5 · 5/5</p>
+        <p><span class="lotis">LoTIS*</span> 5/5 · 4/5 · 3/5</p>
+        <p><span class="pl">PixelLoop</span> 2/5 · 0/5 · 2/5</p>
+        <p class="metric-head" style="margin-top:.6rem">Collisions: no obs. · obs. · Sprout</p>
+        <p><span class="dp">DesirePath</span> 1 · 5 · 0</p>
+        <p><span class="lotis">LoTIS*</span> 10 · 11 · 9</p>
+        <p><span class="pl">PixelLoop</span> 13 · 17 · 10</p>
+      </div></div>
+    </div>
+    <p class="small-note">* LoTIS runs with an oracle stop. Coll. (collisions) and Int. (operator takeovers) are summed over the trials; events within 3 m count once.</p>
+    <div class="columns" style="margin-top:1rem">
+      <div class="column">
+        <p class="fig-label dp">DesirePath: the 6 m shortcut</p>
+        <a href="static/images/library_desirepath.png" target="_blank" title="Open full size">
+          <img class="figure" src="static/images/library_desirepath.png" alt="Library from above: DesirePath runs take the shortcut" loading="lazy">
+        </a>
+      </div>
+      <div class="column">
+        <p class="fig-label lotis">LoTIS: the recorded detour</p>
+        <a href="static/images/library_lotis.png" target="_blank" title="Open full size">
+          <img class="figure" src="static/images/library_lotis.png" alt="Library from above: LoTIS runs follow the recorded detour" loading="lazy">
+        </a>
+      </div>
+    </div>
+    <p class="figure-caption is-justified">Library from above, one line per run (star: goal photo). LoTIS gets our route without free-space edges; its 40-image window never reaches the detour’s goal frames.</p>
+
+    <!-- Outdoor -->
+    <h3 class="title is-4" style="margin-top:2.5rem">Outdoor · maps from Street View only</h3>
+    <div class="content"><p><b>Street:</b> reach a wall photo on a map built only from Street View images (see <a href="#method">Method</a>).</p></div>
+    <div class="columns is-centered">
+      <div class="column is-two-thirds"><div class="box metric-list">
+        <p class="title is-5">Street</p>
+        <p class="metric-head">Success · SPL · Coll. · Int.</p>
+        <p><span class="dp">DesirePath</span> all 10: 8/10 · 0.75 · 2 · 0 &nbsp;|&nbsp; obstacle: 4/5 · 0.76 · 1 · 0</p>
+        <p><span class="pl">PixelLoop</span> all 10: 2/10 · 0.17 · 32 · 26 &nbsp;|&nbsp; obstacle: 0/5 · 0.00 · 18 · 12</p>
+        <p><span class="lotis">LoTIS</span> all 10: 0/10 · 0 · n/a · n/a</p>
+      </div></div>
+    </div>
+    <p class="small-note">Obstacle: the 5 trials with an obstacle on the route. LoTIS finds no waypoint above its visibility threshold: robot views and Street View look too different. PixelLoop steers into obstacles: its cost is path length over seen 3D points, not free ground, so a fence with bike racks (13.7) beats the open floor (14.7).</p>
+
+    <div class="columns" style="margin-top:1.5rem">
+      <div class="column">
+        <div class="content">
+          <p><b>Park:</b> three legs across a park on a Street View map, with subgoals over 10 m apart. DesirePath reports the goal on 2 of 3 legs, ending 4.0 m and 4.1 m from the goal photo after 92 m and 154 m; on the third it stops at subgoal 9 of 24. PixelLoop reports no goal and ends 32 to 150 m away.</p>
+          <p><b>Sparse subgoals in simulation:</b> on LoTIS’s own HM3D benchmark (85 episodes), references 3.5 m apart cut LoTIS from 91.8% to 65.9% with an oracle stop; DesirePath reaches 72.9% and stops by itself.</p>
+        </div>
+        <p class="figure-caption is-justified"><span class="legend-line" style="background:#3582d9"></span>DesirePath and <span class="legend-line" style="background:#ee7c43"></span>PixelLoop, one run per leg. Dotted stretches: an operator driving by keyboard (DesirePath 0, 188 and 33 s; PixelLoop 40, 97 and 105 s). Disc: start. Cross: end. Star: goal photo, with 3 m and 5 m circles. Small triangles: the subgoal panoramas of DesirePath’s plan. The straight promenade between 46 m and 100 m north is cut out.</p>
+      </div>
+      <div class="column is-5">
+        <a href="static/images/park.jpg" target="_blank" title="Open full size">
+          <img class="figure" src="static/images/park.jpg" alt="Park from above: DesirePath and PixelLoop runs on three legs" loading="lazy">
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TAKEAWAYS ===== -->
+<section class="section" style="padding-top:0">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Takeaways</h2>
+    <div class="content takeaways">
+      <ul>
+        <li><b>A few phone videos or Street View, plus one goal photo,</b> send a humanoid somewhere new: no robot mapping run, SfM or odometry.</li>
+        <li><b>Shortcuts need both planners:</b> the graph proposes them; a local planner robust to sparse subgoals and new obstacles walks them.</li>
+        <li><b>Limits:</b> look-alike places still cause false links and wrong goal matches; Street View maps assume pedestrian-view panoramas.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BIBTEX ===== -->
+<section class="section" id="BibTeX" style="padding-top:0">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <button class="button is-small copy-btn" onclick="copyBib(this)">
+      <span class="icon"><i class="far fa-copy"></i></span><span>Copy</span></button>
+<pre><code id="bibtex">@misc{zhang2026desirepath,
+  title  = {{DesirePath}: Humanoid Navigation from Human Videos and Street View},
+  author = {Zhang, Xu and Kim, Sungsu and Wang, Minghao and Khorrambakht, Rooholla and Zhang, Jing and Righetti, Ludovic and Feng, Chen},
+  note   = {Under review at Robotics: Science and Systems (RSS) 2027},
+  year   = {2026}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="content has-text-centered">
+    <p>This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+      Commons Attribution-ShareAlike 4.0 International License</a>.
+      It borrows the design of the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> project page.</p>
+  </div>
+</footer>
+
+<script>
+  function copyBib(btn) {
+    const label = btn.querySelector('span:last-child');
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(document.getElementById('bibtex').innerText)
+      .then(() => { label.textContent = 'Copied'; setTimeout(() => label.textContent = 'Copy', 1500); })
+      .catch(() => {});
+  }
+</script>
+</body>
+</html>
